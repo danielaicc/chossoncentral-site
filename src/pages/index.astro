@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
 
 <Base
   title="Chosson Central"
-  description="Chosson packages with white glove service. Book a time and we come to your house with the tallis, kittel, atara and bags, in Brooklyn, Lakewood, Monsey, 5 Towns, Passaic, Baltimore or Florida."
+  description="Mazel tov! We come to your house with the tallis, kittel, atara and bags so you can pick out the chosson package together. Brooklyn, Lakewood, Monsey, 5 Towns, Passaic, Baltimore and Florida."
 >
   <a class="skip" href="#main">Skip to content</a>
 
@@ -71,10 +71,11 @@ const year = new Date().getFullYear();
       </div>
       <div class="wall__shade"></div>
       <div class="wall__content wrap">
-        <h1 class="display display--light">Chosson packages from A to Z, at your house.</h1>
+        <Mark tone="light" class="wall__mark" />
+        <h1 class="display display--light">Mazel tov! Let's put together his chosson package.</h1>
         <p class="lede lede--light">
-          We come over with a suitcase of talleisim and kittels in every size, plus leather swatches
-          for the bags. Pick it all out at home.
+          We'll bring talleisim, kittels and leather swatches right to your house, so you can pick
+          everything out together, at your own pace.
         </p>
         <div class="actions">
           <a href={site.bookingUrl} class="btn btn--gold">Book an appointment</a>
@@ -86,16 +87,15 @@ const year = new Date().getFullYear();
 
     <!-- WHY AT HOME -->
     <section class="section wrap why">
-      <h2 class="h2" data-reveal>No shlepping to the store</h2>
+      <h2 class="h2" data-reveal>Skip the trip to the store</h2>
       <div class="why__body" data-reveal>
         <p>
-          Instead of three hours in a Judaica store with a salesman who's helping five other people,
-          we set up at your house or the kallah's. Try on the tallis and kittel, go through the
-          swatches and take your time.
+          Judaica stores get busy, and it's easy to spend hours waiting for a salesman. We'd rather
+          come to you. Sit at your own table, try things on and take as long as you need.
         </p>
         <p>
-          We don't have a store, so there's no rent built into the price. Most of the time we're the
-          same as the stores or cheaper, and we price match.
+          Since we don't pay rent on a store, our prices are usually the same as the stores or
+          lower. We price match, too.
         </p>
       </div>
     </section>
@@ -103,8 +103,8 @@ const year = new Date().getFullYear();
     <!-- WHAT WE CARRY -->
     <section id="carry" class="section wrap package">
       <div class="package__intro" data-reveal>
-        <h2 class="h2">What we carry</h2>
-        <p>Buy one piece or the whole package.</p>
+        <h2 class="h2">Everything he needs</h2>
+        <p>Get one piece or the whole package, whatever works for you.</p>
         <figure class="package__img">
           <Image
             src={pkgs[0]}
@@ -118,7 +118,6 @@ const year = new Date().getFullYear();
         {packageItems.map((item) => (
           <li data-reveal>
             <h3>{item.name}</h3>
-            <p>{item.note}</p>
           </li>
         ))}
       </ol>
@@ -128,10 +127,10 @@ const year = new Date().getFullYear();
     <section id="bags" class="section showroom">
       <div class="wrap">
         <div class="section__head section__head--split" data-reveal>
-          <h2 class="h2 h2--light">Recent bags</h2>
+          <h2 class="h2 h2--light">A few bags we've made</h2>
           <p class="muted">
-            Every bag is made to order. He picks the leather and colors at the appointment, and how
-            his name goes on.
+            Every bag is made just for him. He picks the leather and colors, and we embroider his
+            name.
           </p>
         </div>
       </div>
@@ -154,23 +153,23 @@ const year = new Date().getFullYear();
     <section class="section wrap glove">
       <div class="glove__intro" data-reveal>
         <h2 class="h2">White glove service</h2>
-        <p>We handle the whole order, from the first appointment until the finished package is at your door.</p>
+        <p>We're with you from the first visit until the package is in your hands.</p>
       </div>
       <ol class="glove__list">
         <li data-reveal>
-          <span class="glove__num">1</span>
-          <h3>Book a time</h3>
-          <p>Pick your area and a time online. We confirm within one business day.</p>
+          <Mark class="glove__icon" play="view" />
+          <h3>Pick a time</h3>
+          <p>Choose your area and a time that's good for you. We'll confirm within one business day.</p>
         </li>
         <li data-reveal>
-          <span class="glove__num">2</span>
-          <h3>We come to your house</h3>
-          <p>Or the kallah's. We bring talleisim and kittels in every size and the leather swatches for the bags.</p>
+          <Mark class="glove__icon" play="view" />
+          <h3>We come over</h3>
+          <p>To your house or the kallah's, with everything to try on and choose from.</p>
         </li>
         <li data-reveal>
-          <span class="glove__num">3</span>
-          <h3>We bring it to you</h3>
-          <p>Once the bags are embroidered with his name, we deliver the finished package.</p>
+          <Mark class="glove__icon" play="view" />
+          <h3>We deliver it</h3>
+          <p>Once his name is embroidered, we bring the finished package to you.</p>
         </li>
       </ol>
     </section>
@@ -179,8 +178,8 @@ const year = new Date().getFullYear();
     <section id="areas" class="section locations">
       <div class="wrap">
         <div class="section__head" data-reveal>
-          <h2 class="h2">Areas we serve</h2>
-          <p class="muted">Pick your area when you book.</p>
+          <h2 class="h2">Where we come</h2>
+          <p class="muted">Pick your area when you book and we'll be there.</p>
         </div>
         <ul class="locations__list">
           {locations.map((l) => (
@@ -224,9 +223,9 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="foot__h">On this page</h2>
         <ul class="foot__list">
-          <li><a href="#carry">What we carry</a></li>
-          <li><a href="#bags">Recent bags</a></li>
-          <li><a href="#areas">Areas we serve</a></li>
+          <li><a href="#carry">Everything he needs</a></li>
+          <li><a href="#bags">Bags we've made</a></li>
+          <li><a href="#areas">Where we come</a></li>
           <li><a href="#top">Back to top</a></li>
         </ul>
       </div>
