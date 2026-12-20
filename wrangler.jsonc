@@ -1,0 +1,12 @@
+{
+  // Must match the Worker name connected to this repo in Cloudflare Workers Builds.
+  "name": "chossoncentral-site",
+  "compatibility_date": "2026-12-01",
+  // Runs before every `wrangler deploy`, so Workers Builds builds the site even
+  // when its own build command is left empty.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

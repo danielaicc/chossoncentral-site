@@ -1,0 +1,242 @@
+---
+import Mark from "../components/Mark.astro";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { site, locations, packageItems } from "../site";
+import tan from "../assets/machzorim-tan.jpeg";
+
+type Img = { default: ImageMetadata };
+const sorted = (g: Record<string, Img>) => Object.keys(g).sort().map((k) => g[k].default);
+
+// Opening wall: finished packages and bag close-ups from real orders.
+const pkgs = sorted(import.meta.glob<Img>("../assets/wall/pkg-*.jpg", { eager: true }));
+const wallBags = sorted(import.meta.glob<Img>("../assets/wall/bag-*.jpg", { eager: true }));
+// Interleave so packages and close-ups mix down every column.
+const wall: { src: ImageMetadata; kind: "pkg" | "bag" }[] = [];
+for (let i = 0; i < Math.max(pkgs.length, wallBags.length * 2); i++) {
+  if (pkgs[i]) wall.push({ src: pkgs[i], kind: "pkg" });
+  if (i % 2 === 1 && wallBags[(i - 1) / 2]) wall.push({ src: wallBags[(i - 1) / 2], kind: "bag" });
+}
+const COLS = 5;
+const columns = Array.from({ length: COLS }, (_, c) => wall.filter((_, i) => i % COLS === c));
+
+// Showroom rail: the bag photos supplied for the site.
+const railBags = sorted(import.meta.glob<Img>("../assets/bags/*.jpg", { eager: true }));
+const bagAlt = "Tallis and tefillin bags embroidered with a Hebrew name";
+const year = new Date().getFullYear();
+---
+
+<Base
+  title="Chosson Central | Tallis, kittel, atara, bags and tefillin, brought to you"
+  description="Tallis, kittel, atara, bags and tefillin for the chosson. Book a time and Chosson Central comes to your home in Brooklyn, Lakewood, Monsey, 5 Towns, Passaic, Baltimore or Florida."
+>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#top" class="brand" aria-label="Chosson Central, back to top">
+        <Mark class="brand__mark" />
+        <img src="/brand/wordmark.svg" alt="Chosson Central" class="brand__word" height="30" />
+      </a>
+      <nav aria-label="Sections" class="nav__links">
+        <a href="#carry">What we carry</a>
+        <a href="#bags">Bags</a>
+        <a href="#areas">Areas</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href={site.bookingUrl} class="btn btn--sm">Book</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: wall of finished packages -->
+    <section id="top" class="wall">
+      <div class="wall__grid" aria-hidden="true">
+        {columns.map((col, c) => (
+          <div class:list={["wall__col", { "wall__col--up": c % 2 === 0 }]} style={`--dur:${70 + c * 9}s`}>
+            {[0, 1].map((dup) =>
+              col.map((item, i) => (
+                <Image
+                  src={item.src}
+                  alt=""
+                  widths={[280, 440]}
+                  sizes="(min-width: 900px) 20vw, 34vw"
+                  loading={dup === 0 && i < 2 ? "eager" : "lazy"}
+                  class:list={["wall__img", `wall__img--${item.kind}`]}
+                />
+              ))
+            )}
+          </div>
+        ))}
+      </div>
+      <div class="wall__shade"></div>
+      <div class="wall__content wrap">
+        <h1 class="display display--light">The whole chosson package, brought to your home.</h1>
+        <p class="lede lede--light">
+          We come to your home, or the kallah's, with talleisim and kittels in every size and
+          swatches for the bags. He can see it, feel it and try it on without a trip to the store.
+        </p>
+        <div class="actions">
+          <a href={site.bookingUrl} class="btn btn--gold">Book an appointment</a>
+          <a href={site.whatsappHref} class="link link--light">WhatsApp us</a>
+        </div>
+      </div>
+      <p class="sr-only">Photos of finished Chosson Central packages and embroidered bags.</p>
+    </section>
+
+    <!-- WHY AT HOME -->
+    <section class="section wrap why">
+      <h2 class="h2" data-reveal>We bring the store to you</h2>
+      <div class="why__body" data-reveal>
+        <p>
+          Skip the three hours in a Judaica store waiting on a busy salesperson. We bring everything
+          a store has, and anything can be customized.
+        </p>
+        <p>
+          Because we don't run a store, there's no rent or overhead to cover. Our prices stay
+          competitive, often lower, and we price match.
+        </p>
+      </div>
+    </section>
+
+    <!-- WHAT WE CARRY -->
+    <section id="carry" class="section wrap package">
+      <div class="package__intro" data-reveal>
+        <h2 class="h2">What we carry</h2>
+        <p>Order a single piece or the full package. Gift wrapping is available.</p>
+        <figure class="package__img">
+          <Image
+            src={pkgs[0]}
+            alt="A finished package with embroidered bags and a tallis, gift-wrapped"
+            widths={[360, 640]}
+            sizes="(min-width: 900px) 24vw, 70vw"
+          />
+        </figure>
+      </div>
+      <ol class="package__list">
+        {packageItems.map((item) => (
+          <li data-reveal>
+            <h3>{item.name}</h3>
+            <p>{item.note}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- BAGS -->
+    <section id="bags" class="section showroom">
+      <div class="wrap">
+        <div class="section__head section__head--split" data-reveal>
+          <h2 class="h2 h2--light">Recent bags</h2>
+          <p class="muted">
+            Each bag is made to order with his name embroidered on it. You choose the leather,
+            colors and lettering at your appointment.
+          </p>
+        </div>
+      </div>
+      <div class="rail" tabindex="0" aria-label="Recent bags, scrolls sideways">
+        {railBags.map((b, i) => (
+          <figure class:list={["rail__item", { "rail__item--tall": i % 3 === 0 }]}>
+            <Image src={b} alt={bagAlt} widths={[360, 560, 820]} sizes="(min-width: 900px) 26vw, 72vw" />
+          </figure>
+        ))}
+        <figure class="rail__item">
+          <Image src={tan} alt="A tan leather machzorim set" widths={[360, 560]} sizes="(min-width: 900px) 26vw, 72vw" />
+        </figure>
+      </div>
+      <div class="wrap showroom__foot">
+        <a href={site.instagramHref} class="link link--light">More on Instagram</a>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section wrap steps">
+      <div class="section__head" data-reveal>
+        <h2 class="h2">How it works</h2>
+      </div>
+      <ol class="steps__list">
+        <li data-reveal>
+          <span class="num">1</span>
+          <h3>Book online</h3>
+          <p>Pick your area, a day and a time. We confirm within one business day.</p>
+        </li>
+        <li data-reveal>
+          <span class="num">2</span>
+          <h3>We come to you</h3>
+          <p>At your home or the kallah's. He tries on the tallis and kittel and picks the bags.</p>
+        </li>
+        <li data-reveal>
+          <span class="num">3</span>
+          <h3>Approve and pay</h3>
+          <p>Custom pieces come with a proof to approve. Pay online when you're ready.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section id="areas" class="section locations">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <h2 class="h2">Areas we serve</h2>
+          <p class="muted">Book a time in any of these areas and we'll come to your home.</p>
+        </div>
+        <ul class="locations__list">
+          {locations.map((l) => (
+            <li data-reveal>
+              <a href={site.bookingUrl}>
+                <span>{l}</span>
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact" class="foot">
+    <div class="wrap foot__top">
+      <div class="foot__icon" data-spin><Mark tone="light" play="view" /></div>
+      <a href={site.bookingUrl} class="foot__cta">
+        <span>Book an</span>
+        <span>appointment <span class="foot__arrow" aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+    <div class="wrap foot__grid">
+      <div>
+        <h2 class="foot__h">Get in touch</h2>
+        <ul class="foot__list">
+          <li><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
+          <li><a href={site.whatsappHref}>WhatsApp</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.instagramHref}>Instagram {site.instagramHandle}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">We come to</h2>
+        <ul class="foot__list foot__list--areas">
+          {locations.map((l) => <li><a href={site.bookingUrl}>{l}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">On this page</h2>
+        <ul class="foot__list">
+          <li><a href="#carry">What we carry</a></li>
+          <li><a href="#bags">Recent bags</a></li>
+          <li><a href="#areas">Areas we serve</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap" aria-hidden="true">
+      <div class="foot__word"><img src="/brand/wordmark-light.svg" alt="" /></div>
+    </div>
+    <div class="wrap foot__base">
+      <span>&copy; {year} Chosson Central</span>
+      <a href={site.bookingUrl}>book.chossoncentral.com</a>
+    </div>
+  </footer>
+
+  <a href={site.bookingUrl} class="sticky-cta">Book an appointment</a>
+</Base>
