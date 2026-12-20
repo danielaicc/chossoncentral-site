@@ -22,10 +22,10 @@ export const locations = [
 
 // Based on the live catalog's categories. No prices on purpose.
 export const packageItems = [
-  { name: "Tallis", note: "Keter, Noy Vehadar and Greenfelds. Techeiles available." },
-  { name: "Atara", note: "Gefluchtene, silver, velvet and mother of pearl." },
-  { name: "Kittel", note: "Malbushei Kavod and Noy Vehadar, in every size." },
-  { name: "Tallis and tefillin bags", note: "Hundreds of designs, embroidered with his name." },
-  { name: "Tefillin and mezuzos", note: "Tefillin, mezuzos and cases." },
-  { name: "Seforim", note: "Shas for him. Machzorim, siddur and tehillim for the kallah, with her name." },
+  { name: "Tallis", note: "Every size, with or without techeiles." },
+  { name: "Atara", note: "Silver, gefluchtene, velvet or mother of pearl." },
+  { name: "Kittel", note: "Every size. He tries it on at the appointment." },
+  { name: "Tallis and tefillin bags", note: "Hundreds of leathers and styles, with his name embroidered." },
+  { name: "Tefillin and mezuzos", note: "Tefillin, mezuzos and the cases for them." },
+  { name: "Seforim", note: "Shas for the chosson. Machzorim, siddur and tehillim for the kallah, with her name on them." },
 ];

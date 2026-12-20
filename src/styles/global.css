@@ -185,7 +185,7 @@ ol, ul { padding: 0; list-style: none; }
 
 /* ---------- Steps ---------- */
 .steps__list { display: grid; gap: 48px; }
-@media (min-width: 900px) { .steps__list { grid-template-columns: repeat(3, 1fr); gap: 56px; } }
+@media (min-width: 900px) { .steps__list { grid-template-columns: repeat(2, 1fr); gap: 56px; max-width: 900px; } }
 .steps__list li { border-top: 1px solid var(--ink); padding-top: 24px; }
 .steps__list .num { font-size: 15px; font-weight: 600; color: var(--gold); padding: 0; }
 .steps__list h3 { font-family: var(--display); font-weight: 500; font-size: 26px; margin: 20px 0 10px; line-height: 1.1; }
