@@ -14,19 +14,18 @@ export const locations = [
   "Brooklyn",
   "Lakewood",
   "Monsey",
-  "Five Towns",
+  "5 Towns",
   "Passaic",
   "Baltimore",
   "Florida",
 ];
 
-// Grounded in the live catalog's categories (Tallis, Techeiles, Atara, Kittel,
-// Bags, Shas, Machzorim, Lulav Bags, Sta"m, Binding). No prices on purpose.
+// Based on the live catalog's categories. No prices on purpose.
 export const packageItems = [
-  { name: "Tallis", note: "From Keter, Noy Vehadar and Greenfelds, with techeiles available." },
-  { name: "Atara", note: "Gefluchtene, silver, velvet and mother-of-pearl." },
-  { name: "Kittel", note: "A full run of sizes and styles, ready for the chuppah." },
-  { name: "Tallis & tefillin bags", note: "Hundreds of designs to choose from." },
-  { name: "Tefillin & mezuzos", note: "Tefillin in a range of levels, plus mezuzos and cases." },
-  { name: "Machzorim & Shas", note: "Leather sets and custom binding to match." },
+  { name: "Tallis", note: "Keter, Noy Vehadar and Greenfelds. Techeiles available." },
+  { name: "Atara", note: "Gefluchtene, silver, velvet and mother of pearl." },
+  { name: "Kittel", note: "Malbushei Kavod and Noy Vehadar, in every size." },
+  { name: "Tallis and tefillin bags", note: "Hundreds of designs, embroidered with his name." },
+  { name: "Tefillin and mezuzos", note: "Tefillin, mezuzos and cases." },
+  { name: "Machzorim and Shas", note: "Leather sets and custom binding." },
 ];

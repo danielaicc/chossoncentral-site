@@ -10,8 +10,6 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "@fontsource-variable/inter-tight": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {

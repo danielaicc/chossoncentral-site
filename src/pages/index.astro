@@ -19,21 +19,16 @@ for (let i = 0; i < Math.max(pkgs.length, wallBags.length * 2); i++) {
 }
 const COLS = 5;
 const columns = Array.from({ length: COLS }, (_, c) => wall.filter((_, i) => i % COLS === c));
-const altFor = (kind: string) =>
-  kind === "pkg"
-    ? "A finished chosson package: embroidered tallis and tefillin bags, tallis and flowers, gift-wrapped"
-    : "A personalized tallis and tefillin bag with an embroidered Hebrew name";
 
 // Showroom rail: the bag photos supplied for the site.
 const railBags = sorted(import.meta.glob<Img>("../assets/bags/*.jpg", { eager: true }));
-
-const marquee = ["Tallis", "Atara", "Kittel", "Tallis bags", "Tefillin", "Machzorim", "Shas", "Techeiles", "Lulav bags", "Mezuzos"];
+const bagAlt = "Tallis and tefillin bags embroidered with a Hebrew name";
 const year = new Date().getFullYear();
 ---
 
 <Base
-  title="Chosson Central | Everything for the chosson, by appointment"
-  description="Tallis, atara, kittel, bags, tefillin and machzorim, all in one visit. Book a private appointment at one of seven Chosson Central showrooms."
+  title="Chosson Central | Tallis, kittel, atara, bags and tefillin"
+  description="Tallis, kittel, atara, bags and tefillin for the chosson. Book an appointment at one of seven Chosson Central showrooms."
 >
   <a class="skip" href="#main">Skip to content</a>
 
@@ -44,17 +39,17 @@ const year = new Date().getFullYear();
         <span class="brand__word">Chosson <span>Central</span></span>
       </a>
       <nav aria-label="Sections" class="nav__links">
-        <a href="#package">The package</a>
-        <a href="#showroom">Showroom</a>
+        <a href="#carry">What we carry</a>
+        <a href="#bags">Bags</a>
         <a href="#locations">Locations</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href={site.bookingUrl} class="btn btn--sm">Book a visit</a>
+      <a href={site.bookingUrl} class="btn btn--sm">Book</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO: wall of finished work -->
+    <!-- HERO: wall of finished packages -->
     <section id="top" class="wall">
       <div class="wall__grid" aria-hidden="true">
         {columns.map((col, c) => (
@@ -76,51 +71,36 @@ const year = new Date().getFullYear();
       </div>
       <div class="wall__shade"></div>
       <div class="wall__content wrap">
-        <p class="eyebrow eyebrow--light">Seven showrooms &middot; By appointment</p>
-        <h1 class="display display--light">
-          Everything for the chosson, <em>chosen with care.</em>
-        </h1>
+        <h1 class="display display--light">Everything the chosson needs, in one appointment.</h1>
         <p class="lede lede--light">
-          Tallis, atara, kittel, bags and tefillin. See it, try it on and order it in one
-          unhurried visit, then get it back wrapped and ready to give.
+          Tallis, kittel, atara, bags and tefillin. Come to one of our seven showrooms, see it all
+          in person, and leave with the whole package ordered.
         </p>
         <div class="actions">
-          <a href={site.bookingUrl} class="btn btn--gold">Book an appointment <span aria-hidden="true">&rarr;</span></a>
-          <a href={site.whatsappHref} class="link link--light">Message us on WhatsApp</a>
+          <a href={site.bookingUrl} class="btn btn--gold">Book an appointment</a>
+          <a href={site.whatsappHref} class="link link--light">WhatsApp us</a>
         </div>
-        <p class="fine fine--light">We confirm every request within one business day.</p>
       </div>
-      <p class="sr-only">Behind this text, a moving wall of finished Chosson Central packages and personalized bags.</p>
+      <p class="sr-only">Photos of finished Chosson Central packages and embroidered bags.</p>
     </section>
 
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        {[...marquee, ...marquee].map((m) => (
-          <span>{m}<i>&#10022;</i></span>
-        ))}
-      </div>
-    </div>
-
-    <!-- PACKAGE -->
-    <section id="package" class="section wrap package">
+    <!-- WHAT WE CARRY -->
+    <section id="carry" class="section wrap package">
       <div class="package__intro" data-reveal>
-        <p class="eyebrow">The chosson package</p>
-        <h2 class="h2">One visit. <em>The whole list.</em></h2>
-        <p>
-          Skip the running between stores. We carry every piece he needs for the chasunah and the
-          years after it, and we'll walk you through what goes into a full package.
-        </p>
-        <a href={site.bookingUrl} class="link">Plan his package with us</a>
+        <h2 class="h2">What we carry</h2>
+        <p>Order a single piece or the full package. Everything is wrapped and ready to give.</p>
         <figure class="package__img">
-          <Image src={pkgs[0]} alt={altFor("pkg")} widths={[360, 640]} sizes="(min-width: 900px) 24vw, 70vw" />
-          <figcaption>A finished package, gift-wrapped</figcaption>
+          <Image
+            src={pkgs[0]}
+            alt="A finished package with embroidered bags and a tallis, gift-wrapped"
+            widths={[360, 640]}
+            sizes="(min-width: 900px) 24vw, 70vw"
+          />
         </figure>
       </div>
       <ol class="package__list">
-        {packageItems.map((item, i) => (
+        {packageItems.map((item) => (
           <li data-reveal>
-            <span class="num">{String(i + 1).padStart(2, "0")}</span>
             <h3>{item.name}</h3>
             <p>{item.note}</p>
           </li>
@@ -128,56 +108,52 @@ const year = new Date().getFullYear();
       </ol>
     </section>
 
-    <!-- SHOWROOM / BAGS -->
-    <section id="showroom" class="section showroom">
+    <!-- BAGS -->
+    <section id="bags" class="section showroom">
       <div class="wrap">
         <div class="section__head section__head--split" data-reveal>
-          <div>
-            <p class="eyebrow">From the showroom</p>
-            <h2 class="h2">His name, <em>stitched in.</em></h2>
-          </div>
+          <h2 class="h2 h2--light">Recent bags</h2>
           <p class="muted">
-            Leather, velvet, hair-on and woven finishes, each bag made up with his name. Here are a
-            few recent ones. The full range is waiting in the showroom.
+            Each bag is made to order with his name embroidered on it. You choose the leather,
+            colors and lettering at your appointment.
           </p>
         </div>
       </div>
-      <div class="rail" tabindex="0" aria-label="Recent personalized bags, scrolls sideways">
+      <div class="rail" tabindex="0" aria-label="Recent bags, scrolls sideways">
         {railBags.map((b, i) => (
           <figure class:list={["rail__item", { "rail__item--tall": i % 3 === 0 }]}>
-            <Image src={b} alt={altFor("bag")} widths={[360, 560, 820]} sizes="(min-width: 900px) 26vw, 72vw" />
+            <Image src={b} alt={bagAlt} widths={[360, 560, 820]} sizes="(min-width: 900px) 26vw, 72vw" />
           </figure>
         ))}
         <figure class="rail__item">
-          <Image src={tan} alt="A tan leather machzorim set with tooled corners" widths={[360, 560]} sizes="(min-width: 900px) 26vw, 72vw" />
+          <Image src={tan} alt="A tan leather machzorim set" widths={[360, 560]} sizes="(min-width: 900px) 26vw, 72vw" />
         </figure>
       </div>
       <div class="wrap showroom__foot">
-        <a href={site.instagramHref} class="link link--light">See more on Instagram {site.instagramHandle}</a>
+        <a href={site.instagramHref} class="link link--light">More on Instagram</a>
       </div>
     </section>
 
     <!-- HOW IT WORKS -->
     <section class="section wrap steps">
       <div class="section__head" data-reveal>
-        <p class="eyebrow">How it works</p>
-        <h2 class="h2">Simple, <em>start to finish.</em></h2>
+        <h2 class="h2">How it works</h2>
       </div>
       <ol class="steps__list">
         <li data-reveal>
-          <span class="num">I</span>
-          <h3>Book a time</h3>
-          <p>Choose a showroom, a day and a time online. We'll confirm within one business day.</p>
+          <span class="num">1</span>
+          <h3>Book online</h3>
+          <p>Pick a showroom, day and time. We confirm within one business day.</p>
         </li>
         <li data-reveal>
-          <span class="num">II</span>
-          <h3>Visit the showroom</h3>
-          <p>See everything in person, try on the kittel and tallis, and choose together.</p>
+          <span class="num">2</span>
+          <h3>Come in</h3>
+          <p>See everything in person and try on the kittel and tallis.</p>
         </li>
         <li data-reveal>
-          <span class="num">III</span>
-          <h3>We handle the rest</h3>
-          <p>Custom pieces come with a proof to approve, and you can pay securely online.</p>
+          <span class="num">3</span>
+          <h3>Approve and pay</h3>
+          <p>Custom pieces come with a proof to approve. Pay online when you're ready.</p>
         </li>
       </ol>
     </section>
@@ -186,9 +162,8 @@ const year = new Date().getFullYear();
     <section id="locations" class="section locations">
       <div class="wrap">
         <div class="section__head" data-reveal>
-          <p class="eyebrow">Locations</p>
-          <h2 class="h2">Seven showrooms, <em>one standard.</em></h2>
-          <p class="muted">Pick the one closest to you when you book. We send the address with your confirmation.</p>
+          <h2 class="h2">Locations</h2>
+          <p class="muted">We send the address when we confirm your appointment.</p>
         </div>
         <ul class="locations__list">
           {locations.map((l) => (
@@ -203,14 +178,14 @@ const year = new Date().getFullYear();
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- CONTACT -->
     <section id="contact" class="cta">
       <div class="wrap cta__inner">
         <Image src={logoMark} alt="" width={72} height={72} class="cta__mark" />
-        <h2 class="display display--light">Let's get him <em>ready.</em></h2>
-        <p>Book a private appointment, or reach out however is easiest for you.</p>
+        <h2 class="display display--light">Book a visit</h2>
+        <p>Or call, WhatsApp or email us.</p>
         <div class="actions actions--center">
-          <a href={site.bookingUrl} class="btn btn--gold">Book an appointment <span aria-hidden="true">&rarr;</span></a>
+          <a href={site.bookingUrl} class="btn btn--gold">Book an appointment</a>
         </div>
         <ul class="contact">
           <li><span>Call</span><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
