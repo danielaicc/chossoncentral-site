@@ -1,8 +1,8 @@
 ---
+import Mark from "../components/Mark.astro";
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import { site, locations, packageItems } from "../site";
-import logoMark from "../assets/logo-mark.png";
 import tan from "../assets/machzorim-tan.jpeg";
 
 type Img = { default: ImageMetadata };
@@ -27,21 +27,21 @@ const year = new Date().getFullYear();
 ---
 
 <Base
-  title="Chosson Central | Tallis, kittel, atara, bags and tefillin"
-  description="Tallis, kittel, atara, bags and tefillin for the chosson. Book an appointment at one of seven Chosson Central showrooms."
+  title="Chosson Central | Tallis, kittel, atara, bags and tefillin, brought to you"
+  description="Tallis, kittel, atara, bags and tefillin for the chosson. Book a time and Chosson Central comes to your home in Brooklyn, Lakewood, Monsey, 5 Towns, Passaic, Baltimore or Florida."
 >
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
     <div class="wrap nav__inner">
       <a href="#top" class="brand" aria-label="Chosson Central, back to top">
-        <Image src={logoMark} alt="" width={40} height={40} class="brand__mark" />
-        <span class="brand__word">Chosson <span>Central</span></span>
+        <Mark class="brand__mark" />
+        <img src="/brand/wordmark.svg" alt="Chosson Central" class="brand__word" height="30" />
       </a>
       <nav aria-label="Sections" class="nav__links">
         <a href="#carry">What we carry</a>
         <a href="#bags">Bags</a>
-        <a href="#locations">Locations</a>
+        <a href="#areas">Areas</a>
         <a href="#contact">Contact</a>
       </nav>
       <a href={site.bookingUrl} class="btn btn--sm">Book</a>
@@ -71,10 +71,10 @@ const year = new Date().getFullYear();
       </div>
       <div class="wall__shade"></div>
       <div class="wall__content wrap">
-        <h1 class="display display--light">Everything the chosson needs, in one appointment.</h1>
+        <h1 class="display display--light">The whole chosson package, brought to your home.</h1>
         <p class="lede lede--light">
-          Tallis, kittel, atara, bags and tefillin. Come to one of our seven showrooms, see it all
-          in person, and leave with the whole package ordered.
+          We come to your home, or the kallah's, with talleisim and kittels in every size and
+          swatches for the bags. He can see it, feel it and try it on without a trip to the store.
         </p>
         <div class="actions">
           <a href={site.bookingUrl} class="btn btn--gold">Book an appointment</a>
@@ -84,11 +84,26 @@ const year = new Date().getFullYear();
       <p class="sr-only">Photos of finished Chosson Central packages and embroidered bags.</p>
     </section>
 
+    <!-- WHY AT HOME -->
+    <section class="section wrap why">
+      <h2 class="h2" data-reveal>We bring the store to you</h2>
+      <div class="why__body" data-reveal>
+        <p>
+          Skip the three hours in a Judaica store waiting on a busy salesperson. We bring everything
+          a store has, and anything can be customized.
+        </p>
+        <p>
+          Because we don't run a store, there's no rent or overhead to cover. Our prices stay
+          competitive, often lower, and we price match.
+        </p>
+      </div>
+    </section>
+
     <!-- WHAT WE CARRY -->
     <section id="carry" class="section wrap package">
       <div class="package__intro" data-reveal>
         <h2 class="h2">What we carry</h2>
-        <p>Order a single piece or the full package. Everything is wrapped and ready to give.</p>
+        <p>Order a single piece or the full package. Gift wrapping is available.</p>
         <figure class="package__img">
           <Image
             src={pkgs[0]}
@@ -143,12 +158,12 @@ const year = new Date().getFullYear();
         <li data-reveal>
           <span class="num">1</span>
           <h3>Book online</h3>
-          <p>Pick a showroom, day and time. We confirm within one business day.</p>
+          <p>Pick your area, a day and a time. We confirm within one business day.</p>
         </li>
         <li data-reveal>
           <span class="num">2</span>
-          <h3>Come in</h3>
-          <p>See everything in person and try on the kittel and tallis.</p>
+          <h3>We come to you</h3>
+          <p>At your home or the kallah's. He tries on the tallis and kittel and picks the bags.</p>
         </li>
         <li data-reveal>
           <span class="num">3</span>
@@ -159,11 +174,11 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- LOCATIONS -->
-    <section id="locations" class="section locations">
+    <section id="areas" class="section locations">
       <div class="wrap">
         <div class="section__head" data-reveal>
-          <h2 class="h2">Locations</h2>
-          <p class="muted">We send the address when we confirm your appointment.</p>
+          <h2 class="h2">Areas we serve</h2>
+          <p class="muted">Book a time in any of these areas and we'll come to your home.</p>
         </div>
         <ul class="locations__list">
           {locations.map((l) => (
@@ -178,29 +193,48 @@ const year = new Date().getFullYear();
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="cta">
-      <div class="wrap cta__inner">
-        <Image src={logoMark} alt="" width={72} height={72} class="cta__mark" />
-        <h2 class="display display--light">Book a visit</h2>
-        <p>Or call, WhatsApp or email us.</p>
-        <div class="actions actions--center">
-          <a href={site.bookingUrl} class="btn btn--gold">Book an appointment</a>
-        </div>
-        <ul class="contact">
-          <li><span>Call</span><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
-          <li><span>WhatsApp</span><a href={site.whatsappHref}>Send a message</a></li>
-          <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><span>Instagram</span><a href={site.instagramHref}>{site.instagramHandle}</a></li>
-        </ul>
-      </div>
-    </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span class="brand__word">Chosson <span>Central</span></span>
+  <footer id="contact" class="foot">
+    <div class="wrap foot__top">
+      <div class="foot__icon" data-spin><Mark tone="light" play="view" /></div>
+      <a href={site.bookingUrl} class="foot__cta">
+        <span>Book an</span>
+        <span>appointment <span class="foot__arrow" aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+    <div class="wrap foot__grid">
+      <div>
+        <h2 class="foot__h">Get in touch</h2>
+        <ul class="foot__list">
+          <li><a href={site.phoneHref}>{site.phoneDisplay}</a></li>
+          <li><a href={site.whatsappHref}>WhatsApp</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.instagramHref}>Instagram {site.instagramHandle}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">We come to</h2>
+        <ul class="foot__list foot__list--areas">
+          {locations.map((l) => <li><a href={site.bookingUrl}>{l}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot__h">On this page</h2>
+        <ul class="foot__list">
+          <li><a href="#carry">What we carry</a></li>
+          <li><a href="#bags">Recent bags</a></li>
+          <li><a href="#areas">Areas we serve</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap" aria-hidden="true">
+      <div class="foot__word"><img src="/brand/wordmark-light.svg" alt="" /></div>
+    </div>
+    <div class="wrap foot__base">
       <span>&copy; {year} Chosson Central</span>
+      <a href={site.bookingUrl}>book.chossoncentral.com</a>
     </div>
   </footer>
 

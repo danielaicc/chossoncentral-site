@@ -17,12 +17,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
-    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="theme-color" content="#212754" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -49,6 +50,38 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         );
         els.forEach((el) => io.observe(el));
       }
+
+      // Footer: the mark turns as you scroll, and the wordmark rises into place.
+      const foot = document.querySelector<HTMLElement>(".foot");
+      const spin = document.querySelector<HTMLElement>("[data-spin]");
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (foot && "IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => { if (e.isIntersecting) foot.classList.add("is-in"); }, { threshold: 0.35 }).observe(foot);
+      }
+      if (spin && !still) {
+        let ticking = false;
+        const turn = () => {
+          const top = foot ? Math.max(0, foot.getBoundingClientRect().top) : 0;
+          spin.style.transform = `rotate(${Math.min(top / window.innerHeight, 1) * -90}deg)`;
+          ticking = false;
+        };
+        turn();
+        window.addEventListener("scroll", () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(turn);
+        }, { passive: true });
+      }
+
+      // Logo mark: nav plays on load, footer plays when it scrolls into view.
+      document.querySelectorAll<SVGElement>('[data-mark="load"]').forEach((m) => m.classList.add("is-play"));
+      const viewMarks = document.querySelectorAll<SVGElement>('[data-mark="view"]');
+      if ("IntersectionObserver" in window) {
+        const mio = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-play"); mio.unobserve(e.target); }
+        }, { threshold: 0.4 });
+        viewMarks.forEach((m) => mio.observe(m));
+      } else viewMarks.forEach((m) => m.classList.add("is-play"));
 
       // Mobile sticky "Book" button: only once the hero's own button is off screen.
       const sticky = document.querySelector(".sticky-cta");
