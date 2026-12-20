@@ -1,0 +1,20 @@
+{
+  "name": "chossoncentral-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro build && wrangler dev",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
