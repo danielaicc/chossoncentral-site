@@ -1,0 +1,18 @@
+---
+// Legal name, SMS notice and policy links, shown at the bottom of every page.
+// Text message approval (carrier review) looks for these. The SMS sentences match
+// the booking form at book.chossoncentral.com/book, so change both together.
+import { site } from "../site";
+---
+
+<div class="wrap legal">
+  <p>{site.name} is a service of {site.legalName}.</p>
+  <p>
+    SMS is optional. You can request an appointment or make a purchase without agreeing to SMS.
+    Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.
+  </p>
+  <nav aria-label="Legal" class="legal__links">
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms</a>
+  </nav>
+</div>

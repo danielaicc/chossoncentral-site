@@ -1,6 +1,7 @@
 // Single source of truth for contact details and links used across the page.
 export const site = {
   name: "Chosson Central",
+  legalName: "By The Book Judaica LLC",
   bookingUrl: "https://book.chossoncentral.com/book",
   phoneDisplay: "(516) 916-2665",
   phoneHref: "tel:+15169162665",

@@ -1,4 +1,5 @@
 ---
+import Legal from "../components/Legal.astro";
 import Mark from "../components/Mark.astro";
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
@@ -232,6 +233,7 @@ const year = new Date().getFullYear();
     <div class="wrap" aria-hidden="true">
       <div class="foot__word"><img src="/brand/wordmark-light.svg" alt="" /></div>
     </div>
+    <Legal />
     <div class="wrap foot__base">
       <span>&copy; {year} Chosson Central</span>
       <a href={site.bookingUrl}>book.chossoncentral.com</a>
